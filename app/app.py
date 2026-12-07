@@ -10,12 +10,14 @@ def create_app():
 
     @flask_app.route("/")
     def index():
-        """Return basic service information."""
-        return jsonify({
-            "service": "devops-ci-app",
-            "version": "1.0.0",
-            "status": "ok"
-        })
+        @flask_app.route("/")
+        def index():
+            """Return basic service information."""
+            return jsonify({
+                "service": "devops-ci-app",
+                "version": "1.0.0",
+                "status": "running"
+            })
 
     @flask_app.route("/health")
     def health():
