@@ -13,7 +13,7 @@ def create_app():
         """Return basic service information."""
         return jsonify({
             "service": "devops-ci-app",
-            "version": "1.1.0-krestin",
+            "version": "1.0.0",
             "status": "running"
         })
 
