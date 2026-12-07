@@ -1,27 +1,28 @@
-"""HTTP-приложение для проверки CI-конвейера."""
+
+"""Flask application for the DevOps CI/CD practical project."""
 
 from flask import Flask, jsonify
 
 
 def create_app():
-    """Создаёт и настраивает экземпляр приложения."""
-    application = Flask(__name__)
+    """Create and configure the Flask application."""
+    flask_app = Flask(__name__)
 
-    @application.get("/health")
-    def health():
-        """Возвращает результат проверки жизнеспособности."""
-        return jsonify(status="ok")
-
-    @application.get("/")
+    @flask_app.route("/")
     def index():
-        """Возвращает сведения о службе."""
-        return jsonify(
-            service="devops-ci-app",
-            version="1.0.0",
-            status="running",
-        )
+        """Return basic service information."""
+        return jsonify({
+            "service": "devops-ci-app",
+            "version": "1.0.0",
+            "status": "running"
+        })
 
-    return application
+    @flask_app.route("/health")
+    def health():
+        """Return the application health status."""
+        return jsonify({"status": "ok"}), 200
+
+    return flask_app
 
 
 app = create_app()
