@@ -1,23 +1,28 @@
+
+"""Flask application for the DevOps CI/CD practical project."""
+
 from flask import Flask, jsonify
 
 
 def create_app():
-    app = Flask(__name__)
+    """Create and configure the Flask application."""
+    flask_app = Flask(__name__)
 
-    @app.route("/")
+    @flask_app.route("/")
     def index():
+        """Return basic service information."""
         return jsonify({
             "service": "devops-ci-app",
             "version": "1.0.0",
             "status": "ok"
         })
 
-    @app.route("/health")
+    @flask_app.route("/health")
     def health():
+        """Return the application health status."""
         return jsonify({"status": "ok"}), 200
 
-    return app
-
+    return flask_app
 
 
 app = create_app()
